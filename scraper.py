@@ -30,6 +30,10 @@ ORG_WORDS = ("جامعة", "وزارة", "إقليم", "جماعة", "عمالة
              "المستشفى", "المدرسة", "المندوبية", "الصندوق", "الشركة", "الجهة")
 
 
+# بداية الجزء "غير العنوان": عدد المناصب، أو "الإعلان"، أو "آخر أجل"
+TAIL_RE = re.compile(r"(?:^|\s+)(?:الإعلان\s*)?\d+\s+(?:منصب|مناصب)|(?:^|\s+)آخر أجل|(?:^|\s+)الإعلان\b")
+
+
 def split_title(text):
     """يفصل العنوان عن الباقي: مع تكرار العنوان أو بدونه."""
     words = text.split()
@@ -37,13 +41,29 @@ def split_title(text):
     for n in range(1, len(words) // 2 + 1):
         if words[:n] == words[n:2 * n]:
             return " ".join(words[:n]), " ".join(words[2 * n:])
-    # الحالة 2: بدون تكرار -> نقص قبل "الإعلان N منصب" ثم نفصل الجهة بكلمة مفتاحية
-    head, sep, tail = text.partition("الإعلان")
+    # الحالة 2: بدون تكرار -> نقطع عند أول مؤشر ثم نفصل الجهة بكلمة مفتاحية
+    m = TAIL_RE.search(text)
+    head = text[:m.start()] if m else text
+    tail = text[m.start():] if m else ""
     hw = head.split()
     cut = next((i for i, w in enumerate(hw) if i >= 2 and w.startswith(ORG_WORDS)), len(hw))
-    title = " ".join(hw[:cut])
-    org = " ".join(hw[cut:])
-    return title, (org + " " + sep + tail).strip()
+    return " ".join(hw[:cut]), (" ".join(hw[cut:]) + " " + tail).strip()
+
+
+AR_MONTHS = {"يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "ماي": 5, "مايو": 5,
+             "يونيو": 6, "يوليوز": 7, "يوليو": 7, "غشت": 8, "أغسطس": 8, "شتنبر": 9, "سبتمبر": 9,
+             "أكتوبر": 10, "اكتوبر": 10, "نونبر": 11, "نوفمبر": 11, "دجنبر": 12, "ديسمبر": 12}
+
+
+def is_expired(deadline_text):
+    """True فقط إذا فهمنا التاريخ وكان قبل اليوم. وإلا نُبقي الإعلان."""
+    m = re.search(r"(\d{1,2})\s+(\S+)\s+(\d{4})", deadline_text or "")
+    if not m or m.group(2) not in AR_MONTHS:
+        return False
+    try:
+        return datetime(int(m.group(3)), AR_MONTHS[m.group(2)], int(m.group(1))).date() < datetime.now().date()
+    except ValueError:
+        return False
 
 
 def parse_link(link):
@@ -67,7 +87,7 @@ def parse_link(link):
     m = re.search(r"الإعلان\s*(\d+)\s*(?:منصب|مناصب)", text)
     positions = m.group(1) if m else ""
 
-    org = rest.split("الإعلان")[0].strip()
+    org = TAIL_RE.split(rest, maxsplit=1)[0].strip()
     org = re.sub(r"^.*?متبق\w*\s*", "", org).strip()  # حذف "2 أيام متبقية"
     org = org or "الوظيفة العمومية - المملكة المغربية"
 
@@ -101,7 +121,7 @@ def parse_html(html):
     out = []
     for link in soup.find_all("a", href=True):
         job = parse_link(link)
-        if job:
+        if job and not is_expired(job["deadline"]):
             out.append(job)
     return out
 
@@ -132,7 +152,7 @@ def scrape_emploi_public():
             print(f"{url} -> {len(jobs)} مباراة حتى الآن")
         except Exception as e:
             print(f"تعذر جلب {url}: {e}")
-    return jobs[:40]
+    return jobs[:60]
 
 
 # ======================= القطاع الخاص: Rekrute.com =======================
