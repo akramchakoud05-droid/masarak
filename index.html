@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مسارك: بوابة مباريات التوظيف وعروض الشغل بالمغرب، مع فضاء للدروس الجامعية في الاقتصاد والتدبير والمحاسبة.">
+    <meta property="og:title" content="مسارك | بوابة مباريات التوظيف وفضاء الدروس الجامعية">
+    <meta property="og:description" content="أحدث مباريات الوظيفة العمومية وعروض القطاع الخاص بالمغرب، تُحدَّث تلقائياً.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3Em%3C/text%3E%3C/svg%3E">
+    <title>مسارك | بوابة مباريات التوظيف وفضاء الدروس الجامعية</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#0d9488',
+                            600: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            border-bottom: 3px solid #2563eb;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('jobs')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        م
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold text-slate-900 tracking-tight leading-none">بوابة <span class="text-primary-600">مسارك</span></h1>
+                        <p class="text-xs text-slate-500 mt-1">مباريات التوظيف • موارد الاقتصاد والتدبير</p>
+                    </div>
+                </div>
+
+                <nav class="flex items-center gap-2 sm:gap-6 text-sm sm:text-base order-3 sm:order-2 w-full sm:w-auto justify-around sm:justify-start border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
+                    <button id="nav-jobs" onclick="switchTab('jobs')" class="py-2 px-2 tab-active transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-primary-600"></i>
+                        <span>مباريات ووظائف</span>
+                    </button>
+                    <button id="nav-modules" onclick="switchTab('modules')" class="py-2 px-2 text-slate-600 hover:text-primary-600 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-accent-600"></i>
+                        <span>فضاء الدروس (Modules)</span>
+                    </button>
+                    <button id="nav-about" onclick="switchTab('about')" class="py-2 px-2 text-slate-600 hover:text-primary-600 transition-colors flex items-center gap-2">
+                        <i class="fa-brands fa-facebook text-blue-600"></i>
+                        <span class="hidden md:inline">المجموعة وحول الموقع</span>
+                        <span class="md:hidden">المجموعة</span>
+                    </button>
+                </nav>
+
+                <div class="order-2 sm:order-3">
+                    <button data-fb onclick="switchTab('about')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-facebook text-blue-600"></i>
+                        <span class="hidden sm:inline">مجموعتنا الطلابية</span>
+                        <span class="sm:hidden">فيسبوك</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط الإدارة العائم -->
+    <div id="admin-bar" class="hidden fixed bottom-5 right-5 left-5 sm:left-auto z-50 bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex flex-wrap items-center justify-between gap-3 modal-animate">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-bold text-slate-200">وضع المشرف مفعل</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="openAddJobModal()" class="bg-primary-600 hover:bg-primary-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>+ نشر مباراة</span>
+            </button>
+            <button onclick="openAddModal()" class="bg-accent-600 hover:bg-accent-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                <i class="fa-solid fa-folder-plus"></i>
+                <span>+ إضافة وحدة</span>
+            </button>
+            <button onclick="exportManual()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5" title="نزّل ملف manual.json وارفعه إلى GitHub ليراه الجميع">
+                <i class="fa-solid fa-download"></i>
+                <span>تصدير manual.json</span>
+            </button>
+            <button onclick="resetDraft()" class="bg-slate-700 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition" title="تجاهل تعديلاتي المحلية والرجوع للنسخة المنشورة">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button onclick="logoutAdmin()" class="bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="قفل وضع الإدارة">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- القسم الأول: مباريات التوظيف والوظائف (Jobs Section)       -->
+        <!-- ========================================================= -->
+        <section id="section-jobs" class="space-y-6">
+            <div class="bg-gradient-to-l from-primary-900 via-primary-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-block bg-primary-600/40 border border-primary-400/30 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full">
+                            تحديث تلقائي • الوظيفة العمومية والقطاع الخاص
+                        </span>
+                        <span id="last-sync-badge" class="inline-block bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-rotate fa-spin ml-1"></i> جاري جلب أحدث المباريات...
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-2">
+                        اكتشف أحدث مباريات التوظيف وعروض التدريب بالمغرب
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6">
+                        بوابة سريعة وخفيفة تجمع إعلانات الوزارات، الجماعات الترابية، البنوك، والشركات مع روابط الترشح المباشرة ونماذج الاستعداد.
+                    </p>
+
+                    <div class="bg-white p-2 rounded-xl shadow-md flex flex-col sm:flex-row gap-2">
+                        <div class="flex-grow flex items-center px-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 ml-2"></i>
+                            <input type="text" id="job-search" onkeyup="filterJobs()" placeholder="ابحث عن مباراة، وزارة، محاسب، متصرف، تدريب..." class="w-full py-2.5 bg-transparent text-slate-800 text-sm focus:outline-none">
+                        </div>
+                        <select id="job-category" onchange="filterJobs()" class="py-2.5 px-4 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 text-sm font-semibold focus:outline-none">
+                            <option value="all">جميع القطاعات</option>
+                            <option value="public">الوظيفة العمومية</option>
+                            <option value="private">القطاع الخاص</option>
+                            <option value="internship">عروض التدريب (Stages)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2" id="job-filter-pills">
+                    <button onclick="setJobFilter('all', this)" class="pill-btn bg-primary-600 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition">الكل</button>
+                    <button onclick="setJobFilter('public', this)" class="pill-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">الوظيفة العمومية</button>
+                    <button onclick="setJobFilter('private', this)" class="pill-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">القطاع الخاص</button>
+                    <button onclick="setJobFilter('internship', this)" class="pill-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">عروض التدريب (PFE / Stages)</button>
+                </div>
+                <span id="jobs-count" class="text-xs sm:text-sm text-slate-500 font-semibold">جاري التحميل...</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div id="jobs-container" class="lg:col-span-2 space-y-4">
+                    <!-- يتم توليد البطاقات تلقائياً من ملف jobs.json -->
+                </div>
+
+                <aside class="space-y-6">
+                    <div class="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-2xl p-5 text-white shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="font-bold text-lg">تستعد لمباراة أو امتحان؟</h3>
+                        </div>
+                        <p class="text-teal-50 text-sm leading-relaxed mb-4">
+                            تصفح مكتبة وحدات الاقتصاد، المحاسبة، المالية، والقانون المرتبة في مجلدات جاهزة للتحميل المباشر.
+                        </p>
+                        <button onclick="switchTab('modules')" class="w-full bg-white text-teal-800 hover:bg-teal-50 font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-sm">
+                            الدخول إلى فضاء الدروس (Modules) <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+
+                    <div data-fb class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-brands fa-facebook text-2xl text-blue-600"></i>
+                            <h3 class="font-bold text-slate-800">انضم لمجموعتنا الطلابية</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                            أكثر من 20 جيغابايت من الملخصات، الامتحانات المصححة، والفيديوهات التعليمية مقسمة حسب كل وحدة دراسية.
+                        </p>
+                        <button onclick="switchTab('about')" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold py-2.5 px-4 rounded-xl text-sm transition border border-blue-200">
+                            زيارة المجموعة والتفاصيل
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الثاني: فضاء الدروس والملفات (Modules Directory)    -->
+        <!-- ========================================================= -->
+        <section id="section-modules" class="hidden space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full mb-2 border border-teal-200">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> روابط مباشرة • MediaFire & MEGA
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-900">فضاء الوحدات الدراسية (Modules)</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            جميع المجلدات منظمة حسب اسم المادة. اختر الوحدة للوصول إلى الدروس، التمارين المصححة (TD)، الامتحانات، وفيديوهات الشرح.
+                        </p>
+                    </div>
+
+                    <div class="w-full md:w-80">
+                        <div class="relative">
+                            <input type="text" id="module-search" onkeyup="filterModules()" placeholder="ابحث باسم الوحدة (مثال: Fiscalité, Audit...)" class="w-full pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-primary-600 focus:bg-white transition">
+                            <i class="fa-solid fa-search text-slate-400 absolute right-3.5 top-3.5 text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100">
+                    <button onclick="setModuleCategory('all', this)" class="mod-pill bg-slate-900 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">جميع الوحدات</button>
+                    <button onclick="setModuleCategory('compta', this)" class="mod-pill bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">المحاسبة والمالية والجباية</button>
+                    <button onclick="setModuleCategory('eco', this)" class="mod-pill bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">الاقتصاد</button>
+                    <button onclick="setModuleCategory('mgmt', this)" class="mod-pill bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">التدبير والتسويق</button>
+                    <button onclick="setModuleCategory('quant', this)" class="mod-pill bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">الرياضيات، الإحصاء، القانون والمهارات</button>
+                </div>
+            </div>
+
+            <div id="modules-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الثالث: حول المنصة ومجموعة فيسبوك                   -->
+        <!-- ========================================================= -->
+        <section id="section-about" class="hidden space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto border border-blue-100">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">منظومة متكاملة بين الموقع ومجموعة فيسبوك</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        تم تصميم هذا الموقع ليكون بوابة سريعة وخفيفة لنشر مباريات التوظيف والوظائف في المغرب، مع توفير فهرس منظم للوحدات الجامعية في الاقتصاد والتدبير والمحاسبة عبر روابط تحميل خارجية سريعة (MediaFire و MEGA).
+                    </p>
+                    <div class="pt-4 flex flex-wrap justify-center gap-3">
+                        <a id="fb-group-link" href="#" target="_blank" rel="noopener" data-fb class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>الانتقال إلى مجموعة فيسبوك</span>
+                        </a>
+                        <button onclick="switchTab('modules')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-xl transition">
+                            استعراض المجلدات والروابط
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-right">
+                    <span class="text-lg font-extrabold text-white">بوابة <span class="text-primary-400">مسارك</span></span>
+                    <p class="text-xs text-slate-400 mt-1">دليلك اليومي لمباريات التوظيف وموارد الاقتصاد والتدبير بالمغرب.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm">
+                    <button onclick="switchTab('jobs')" class="hover:text-white transition">مباريات التوظيف</button>
+                    <button onclick="switchTab('modules')" class="hover:text-white transition">فضاء الدروس</button>
+                    <button data-fb onclick="switchTab('about')" class="hover:text-white transition">مجموعة فيسبوك</button>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-6 pt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <span>جميع الحقوق محفوظة © 2026 بوابة مسارك</span>
+                <button onclick="triggerAdminLogin()" class="text-slate-600 hover:text-slate-400 transition p-1" title="دخول المشرف">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- نافذة تفاصيل المباراة / الوظيفة (Job Details Modal)       -->
+    <!-- ========================================================= -->
+    <div id="job-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target === this) closeJobModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-animate">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4 sticky top-0 bg-white z-10">
+                <div>
+                    <span id="modal-job-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full mb-2 bg-primary-50 text-primary-700">الوظيفة العمومية</span>
+                    <h3 id="modal-job-title" class="font-extrabold text-lg sm:text-xl text-slate-900 leading-snug">عنوان المباراة</h3>
+                    <p id="modal-job-org" class="text-sm text-slate-500 font-semibold mt-1">الجهة المشغلة</p>
+                </div>
+                <button onclick="closeJobModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                    <div>
+                        <span class="text-xs text-slate-400 block">آخر أجل للترشح</span>
+                        <strong id="modal-job-deadline" class="text-rose-600 font-bold text-xs sm:text-sm">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">الدبلوم المطلوب</span>
+                        <strong id="modal-job-diploma" class="text-slate-800 font-bold text-xs sm:text-sm">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">المدينة / الجهة</span>
+                        <strong id="modal-job-city" class="text-slate-800 font-bold text-xs sm:text-sm">-</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-1.5">تفاصيل الإعلان وشروط الترشيح:</h4>
+                    <p id="modal-job-desc" class="text-slate-600 leading-relaxed whitespace-pre-line bg-white p-3.5 rounded-xl border border-slate-100">
+                        التفاصيل...
+                    </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="closeJobModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+                        إغلاق
+                    </button>
+                    <a id="modal-job-apply-link" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold shadow-md transition flex items-center gap-2">
+                        <span>الانتقال لرابط الإعلان الرسمي</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة تسجيل دخول المشرف (Admin PIN Modal)                 -->
+    <!-- ========================================================= -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl modal-animate overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-primary-600"></i>
+                    <h3 class="font-extrabold text-base text-slate-900">دخول المشرف</h3>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-lg bg-slate-200/70 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="p-5 space-y-4 text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">أدخل الرمز السري (PIN)</label>
+                    <input type="password" id="admin-pin-input" required maxlength="64" placeholder="••••" class="w-full px-4 py-2.5 text-center tracking-widest text-lg font-bold border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-sm">فتح لوحة التحكم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة نشر مباراة أو وظيفة جديدة (Admin Add Job Modal)     -->
+    <!-- ========================================================= -->
+    <div id="add-job-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-animate">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h3 id="job-form-title" class="font-extrabold text-lg text-slate-900">نشر مباراة توظيف أو عرض عمل</h3>
+                <button onclick="closeAddJobModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddJob(event)" class="p-5 space-y-3.5 text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">عنوان المباراة أو الوظيفة</label>
+                    <input type="text" id="new-job-title" required placeholder="مثال: مباراة توظيف متصرفين بوزارة المالية" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">الجهة المشغلة / الوزارة</label>
+                        <input type="text" id="new-job-org" required placeholder="مثال: وزارة الاقتصاد والمالية" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">القطاع</label>
+                        <select id="new-job-cat" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                            <option value="public">الوظيفة العمومية</option>
+                            <option value="private">القطاع الخاص</option>
+                            <option value="internship">عروض التدريب</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">آخر أجل للترشح</label>
+                        <input type="text" id="new-job-deadline" required placeholder="مثال: 30 يناير 2027" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">المدينة / الجهة</label>
+                        <input type="text" id="new-job-city" required placeholder="مثال: الرباط / فاس" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">الدبلوم / التخصص المطلوب</label>
+                    <input type="text" id="new-job-diploma" required placeholder="مثال: الإجازة أو الماستر في الاقتصاد والتدبير" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">رابط الإعلان الرسمي للتسجيل</label>
+                    <input type="url" id="new-job-url" placeholder="https://www.emploi-public.ma/..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">تفاصيل الإعلان وطريقة الترشح</label>
+                    <textarea id="new-job-desc" rows="3" required placeholder="اكتب شروط المباراة..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddJobModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">إلغاء</button>
+                    <button type="submit" id="job-form-submit" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold shadow-sm">نشر الإعلان الآن</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- نافذة إضافة رابط وحدة دراسية (Admin Add Module Modal)      -->
+    <!-- ========================================================= -->
+    <div id="add-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl modal-animate">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="mod-form-title" class="font-extrabold text-lg text-slate-900">إضافة رابط وحدة دراسية جديدة</h3>
+                <button onclick="closeAddModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddModule(event)" class="p-5 space-y-4 text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">اسم الوحدة (Module)</label>
+                    <input type="text" id="new-mod-name" required placeholder="مثال: Comptabilité Analytique" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">التصنيف</label>
+                    <select id="new-mod-cat" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                        <option value="compta">المحاسبة والمالية والجباية</option>
+                        <option value="eco">الاقتصاد</option>
+                        <option value="mgmt">التدبير والتسويق</option>
+                        <option value="quant">الرياضيات، الإحصاء، القانون والمهارات</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">محتوى المجلد</label>
+                    <input type="text" id="new-mod-desc" required value="دروس PDF + سلاسل TD مصححة + امتحانات سابقة" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">رابط MediaFire</label>
+                        <input type="url" id="new-mod-mf" placeholder="https://www.mediafire.com/..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">رابط MEGA</label>
+                        <input type="url" id="new-mod-mega" placeholder="https://mega.nz/..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1"><i class="fa-brands fa-youtube text-red-600 ml-1"></i>رابط قناة أو قائمة يوتيوب للشرح <span class="text-slate-400 font-normal">(اختياري)</span></label>
+                    <input type="url" id="new-mod-yt" placeholder="https://www.youtube.com/@channel أو رابط قائمة التشغيل" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-primary-600">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">إلغاء</button>
+                    <button type="submit" id="mod-form-submit" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold shadow-sm">إضافة للقائمة فوراً</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3.5 rounded-xl shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fa-solid fa-circle-info text-primary-400 text-lg"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- المنطق البرمجي التفاعلي -->
+    <script>
+        let jobsData = [];
+        let isDataLoaded = false;
+
+        // دالة جلب الوظائف الحقيقية تلقائياً من ملف jobs.json
+        async function loadJobsAutomatically() {
+            const syncBadge = document.getElementById('last-sync-badge');
+            try {
+                const response = await fetch('./jobs.json?t=' + new Date().getTime());
+                if (!response.ok) throw new Error('لم يتم العثور على ملف jobs.json');
+                
+                const data = await response.json();
+                scrapedJobs = Array.isArray(data) ? data : (data.jobs || []);
+                buildJobs();
+                isDataLoaded = true;
+                
+                if (jobsData.length > 0 && data.last_updated) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-check-circle ml-1"></i> آخر تحديث: ${data.last_updated}`;
+                } else if (jobsData.length === 0) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-clock ml-1"></i> بانتظار المزامنة التلقائية`;
+                } else {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-check-circle ml-1"></i> محدث تلقائياً (${jobsData.length} إعلان)`;
+                }
+            } catch (error) {
+                console.warn('تعذر قراءة jobs.json:', error);
+                scrapedJobs = [];
+                buildJobs();
+                isDataLoaded = false;
+                syncBadge.innerHTML = `<i class="fa-solid fa-circle-exclamation ml-1"></i> يرجى تشغيل الموقع عبر السيرفر`;
+            }
+            renderJobs();
+        }
+
+        // قائمة الوحدات الدراسية
+        const defaultModules = [
+            { name: "Comptabilité générale 1 & 2", cat: "compta", catLabel: "محاسبة ومالية", desc: "دروس شاملة + سلاسل TD مصححة + امتحانات سابقة", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Fiscalité", cat: "compta", catLabel: "محاسبة ومالية", desc: "ملخصات IS / IR / TVA + تمارين تطبيقية مصححة", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Analyse Financière", cat: "compta", catLabel: "محاسبة ومالية", desc: "Bilan fonctionnel / financier + Ratios + امتحانات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Contrôle de gestion", cat: "compta", catLabel: "محاسبة ومالية", desc: "دروس مراقبة التسيير + عروض + امتحانات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Comptabilité des sociétés", cat: "compta", catLabel: "محاسبة ومالية", desc: "تأسيس الشركات، توزيع الأرباح، التصفية + TD", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Comptabilité approfondie", cat: "compta", catLabel: "محاسبة ومالية", desc: "الإطار المحاسبي + حالات عملية + تصحيحات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Comptabilité Analytique", cat: "compta", catLabel: "محاسبة ومالية", desc: "حساب التكاليف + سلاسل تمارين مصححة", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Audit & Gestion Financière", cat: "compta", catLabel: "محاسبة ومالية", desc: "الافتحاص المالي والتدبير المالي + نماذج امتحانات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Microéconomie 1 & 2", cat: "eco", catLabel: "اقتصاد", desc: "سلوك المستهلك والمنتج، الأسواق + تمارين مصححة", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Macroéconomie & Économie monétaire", cat: "eco", catLabel: "اقتصاد", desc: "التوازنات الاقتصادية والسياسة النقدية + ملخصات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Économie du Maroc & Politique économique", cat: "eco", catLabel: "اقتصاد", desc: "مؤشرات الاقتصاد المغربي والسياسات العمومية", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Histoire de la pensée économique", cat: "eco", catLabel: "اقتصاد", desc: "المدارس الاقتصادية الكلاسيكية والكينزية + ملخصات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Management Fondamental & Stratégique", cat: "mgmt", catLabel: "تدبير وتسويق", desc: "مبادئ التدبير والاستراتيجية + عروض تقديمية", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Marketing de base & GRH", cat: "mgmt", catLabel: "تدبير وتسويق", desc: "التسويق الأساسي وتدبير الموارد البشرية + TD", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Management Industriel et Logistique", cat: "mgmt", catLabel: "تدبير وتسويق", desc: "تدبير الإنتاج وسلاسل الإمداد + تمارين", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Probabilité & Statistique descriptive", cat: "quant", catLabel: "إحصاء وقانون", desc: "الاحتمالات والإحصاء الوصفي + امتحانات مصححة", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Analyse Mathématique & Algèbre", cat: "quant", catLabel: "إحصاء وقانون", desc: "التحليل الرياضي والجبر + سلاسل تمارين", mf: "https://mediafire.com", mega: "https://mega.nz", yt: true },
+            { name: "Econométrie & Recherche opérationnelle", cat: "quant", catLabel: "إحصاء وقانون", desc: "الاقتصاد القياسي وبحوث العمليات + تطبيقات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Intro à l'étude de droit & Droit d'entreprise", cat: "quant", catLabel: "إحصاء وقانون", desc: "المدخل لدراسة القانون وقانون الشركات", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false },
+            { name: "Soft Skills, Digital & Power Skills", cat: "quant", catLabel: "إحصاء وقانون", desc: "المهارات الرقمية والذاتية + نماذج امتحانات QCM", mf: "https://mediafire.com", mega: "https://mega.nz", yt: false }
+        ];
+        let modulesData = defaultModules.map((m, i) => ({ id: 'd' + i, ...m }));
+
+        let currentJobFilter = 'all';
+        let currentModuleCat = 'all';
+
+        function switchTab(tabName) {
+            ['jobs', 'modules', 'about'].forEach(id => {
+                document.getElementById(`section-${id}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${id}`);
+                navBtn.classList.remove('tab-active');
+                navBtn.classList.add('text-slate-600');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderJobs() {
+            const container = document.getElementById('jobs-container');
+            const searchVal = document.getElementById('job-search').value.toLowerCase().trim();
+            const selectCat = document.getElementById('job-category').value;
+            const activeCat = selectCat !== 'all' ? selectCat : currentJobFilter;
+
+            const filtered = jobsData.filter(job => {
+                const matchesCat = activeCat === 'all' || job.category === activeCat;
+                const matchesSearch = (job.title || '').toLowerCase().includes(searchVal) ||
+                                      (job.org || '').toLowerCase().includes(searchVal) ||
+                                      (job.diploma || '').toLowerCase().includes(searchVal) ||
+                                      (job.city || '').toLowerCase().includes(searchVal);
+                return matchesCat && matchesSearch;
+            });
+
+            document.getElementById('jobs-count').textContent = `يتم عرض ${filtered.length} إعلان`;
+
+            if (jobsData.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3 class="text-slate-800 font-bold text-base">بانتظار جلب الإعلانات الحقيقية</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
+                            ${isDataLoaded 
+                                ? 'ملف jobs.json جاهز. قم بتشغيل سكريبت Python (scraper.py) أو تفعيل GitHub Actions ليتم ملء هذه القائمة تلقائياً بأحدث المباريات.' 
+                                : 'لعرض الوظائف من ملف jobs.json، يرجى فتح الموقع عبر سيرفر محلي (مثل Live Server) أو رفعه على GitHub Pages.'}
+                        </p>
+                    </div>`;
+                return;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-slate-600 font-semibold">لا توجد مباريات مطابقة لبحثك حالياً.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(job => {
+                const badgeColor = job.category === 'public'
+                    ? 'bg-blue-50 text-blue-700 border-blue-200'
+                    : job.category === 'private'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                return `
+                <article class="bg-white border border-slate-200 hover:border-primary-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeColor}">${esc(job.categoryLabel || 'توظيف')}</span>
+                        <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">
+                            <i class="fa-regular fa-clock ml-1"></i> آخر أجل: ${esc(job.deadline || 'راجع الإعلان')}
+                        </span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 hover:text-primary-700 cursor-pointer transition" onclick="openJobModal('${job.id}')">
+                        ${esc(job.title)}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">
+                        <i class="fa-solid fa-building-columns text-slate-400 ml-1"></i> ${esc(job.org)}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
+                        <span><i class="fa-solid fa-graduation-cap text-primary-600 ml-1"></i> ${esc(job.diploma || 'حسب شروط المباراة')}</span>
+                        <span><i class="fa-solid fa-location-dot text-accent-600 ml-1"></i> ${esc(job.city || 'المغرب')}</span>
+                    </div>
+                    <div class="mt-4 flex flex-wrap justify-end gap-2">${adminJobBtns(job.id)}
+                        <button onclick="openJobModal('${job.id}')" class="bg-primary-50 hover:bg-primary-600 text-primary-700 hover:text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2">
+                            <span>التفاصيل والتسجيل</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setJobFilter(cat, btn) {
+            currentJobFilter = cat;
+            document.getElementById('job-category').value = cat;
+            document.querySelectorAll('.pill-btn').forEach(b => {
+                b.className = 'pill-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition';
+            });
+            btn.className = 'pill-btn bg-primary-600 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition';
+            renderJobs();
+        }
+
+        function filterJobs() {
+            renderJobs();
+        }
+
+        function renderModules() {
+            const container = document.getElementById('modules-container');
+            const searchVal = document.getElementById('module-search').value.toLowerCase().trim();
+
+            const filtered = modulesData.filter(mod => {
+                const matchesCat = currentModuleCat === 'all' || mod.cat === currentModuleCat;
+                const matchesSearch = mod.name.toLowerCase().includes(searchVal) || mod.desc.toLowerCase().includes(searchVal);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
+                        <p class="text-slate-600 font-semibold">لم يتم العثور على وحدة بهذا الاسم.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(mod => `
+                <div class="bg-white border border-slate-200 hover:border-accent-500 rounded-2xl p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${esc(mod.catLabel)}</span>
+                            <i class="fa-solid fa-folder text-amber-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dir-ltr text-left font-sans tracking-tight">${esc(mod.name)}</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(mod.desc)}</p>
+                    </div>
+
+                    ${adminModBtns(mod.id)}
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+                        ${isReal(mod.mf) ? `
+                        <a href="${safeUrl(mod.mf)}" target="_blank" onclick="return openModuleLink(event, '${mod.id}', 'mf')" class="flex-1 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 font-bold text-xs py-2 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                            <span>MediaFire</span>
+                        </a>` : ''}
+                        ${isReal(mod.mega) ? `
+                        <a href="${safeUrl(mod.mega)}" target="_blank" onclick="return openModuleLink(event, '${mod.id}', 'mega')" class="flex-1 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-xs py-2 px-3 rounded-xl text-center transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-box-archive"></i>
+                            <span>MEGA</span>
+                        </a>` : ''}
+                        ${(!isReal(mod.mf) && !isReal(mod.mega) && !(typeof mod.yt === 'string' && isReal(mod.yt))) ? `<span class="flex-1 text-center text-xs font-semibold text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl py-2">الروابط قريباً</span>` : ''}
+                        ${(typeof mod.yt === 'string' && isReal(mod.yt)) ? `
+                        <a href="${safeUrl(mod.yt)}" target="_blank" rel="noopener" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-bold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center" title="فيديوهات الشرح على يوتيوب">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setModuleCategory(cat, btn) {
+            currentModuleCat = cat;
+            document.querySelectorAll('.mod-pill').forEach(b => {
+                b.className = 'mod-pill bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition';
+            });
+            btn.className = 'mod-pill bg-slate-900 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold transition';
+            renderModules();
+        }
+
+        function filterModules() {
+            renderModules();
+        }
+
+        function openJobModal(id) {
+            const job = jobsData.find(j => String(j.id) === String(id));
+            if (!job) return;
+            document.getElementById('modal-job-badge').textContent = job.categoryLabel || 'توظيف';
+            document.getElementById('modal-job-title').textContent = job.title;
+            document.getElementById('modal-job-org').textContent = job.org;
+            document.getElementById('modal-job-deadline').textContent = job.deadline || 'غير محدد';
+            document.getElementById('modal-job-diploma').textContent = job.diploma || 'حسب الإعلان';
+            document.getElementById('modal-job-city').textContent = job.city || 'المغرب';
+            document.getElementById('modal-job-desc').textContent = job.desc || 'يرجى زيارة الرابط الرسمي للاطلاع على كافة التفاصيل وملف الترشيح.';
+            
+            const applyLink = document.getElementById('modal-job-apply-link');
+            applyLink.href = job.url || 'https://www.emploi-public.ma';
+
+            const modal = document.getElementById('job-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeJobModal() {
+            const modal = document.getElementById('job-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAddModal() {
+            resetModuleForm();
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // لا تُكتب كلمة السر هنا أبداً: نخزّن بصمتها المشفرة فقط.
+        // ولّدها بتشغيل:  python tools/make_hash.py  ثم الصق القيمتين أدناه.
+        const ADMIN_SALT = "f9226694d956e1183cb8a1436a973ae8";
+        const ADMIN_HASH = "2dccc5a396f482e3c9a32d422d5ff0ab4fce86fdbd139a35958dc6f27d3a048d";
+        const ADMIN_ITER = 200000;
+
+        async function hashPin(pin) {
+            const enc = new TextEncoder();
+            const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+            const bits = await crypto.subtle.deriveBits(
+                { name: 'PBKDF2', salt: enc.encode(ADMIN_SALT), iterations: ADMIN_ITER, hash: 'SHA-256' }, key, 256);
+            return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let isAdminAuthenticated = false;
+
+        function triggerAdminLogin() {
+            if (isAdminAuthenticated) {
+                document.getElementById('admin-bar').classList.remove('hidden');
+                showToast('وضع المشرف مفعل بالفعل.');
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('admin-pin-input').value = '';
+        }
+
+        async function verifyAdminPin(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-pin-input');
+            const entered = input.value.trim();
+            if (!ADMIN_HASH || !window.crypto || !crypto.subtle) {
+                showToast('لم يتم إعداد كلمة السر بعد (شغّل make_hash.py).');
+                return;
+            }
+            const ok = (await hashPin(entered)) === ADMIN_HASH;
+            if (ok) {
+                isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                document.getElementById('admin-bar').classList.remove('hidden');
+                showToast('تم تفعيل وضع المشرف بنجاح!');
+                renderJobs(); renderModules();
+            } else {
+                showToast('الرمز السري غير صحيح!');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            document.getElementById('admin-bar').classList.add('hidden');
+            closeAddModal();
+            closeAddJobModal();
+            showToast('تم إغلاق وضع المشرف.');
+            renderJobs(); renderModules();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'ش')) {
+                e.preventDefault();
+                triggerAdminLogin();
+            }
+        });
+
+        function openAddJobModal() {
+            resetJobForm();
+            if (!isAdminAuthenticated) return;
+            const modal = document.getElementById('add-job-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddJobModal() {
+            const modal = document.getElementById('add-job-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ================= إدارة المحتوى: إضافة / تعديل / حذف =================
+        // المصدر الدائم للمحتوى اليدوي هو ملف manual.json في المستودع.
+        // تعديلاتك تُحفظ مسودةً في متصفحك، ثم تضغط "تصدير manual.json" وترفعه ليراه الجميع.
+        // ===== إعدادات الموقع: عدّل هنا فقط =====
+        const SITE_CONFIG = {
+            facebookGroupUrl: ""   // ضع رابط مجموعتك، مثال: "https://www.facebook.com/groups/xxxx"
+        };
+
+        function setupSiteConfig() {
+            const url = SITE_CONFIG.facebookGroupUrl;
+            const ok = /^https:\/\/(www\.|m\.)?facebook\.com\//i.test(url);
+            const link = document.getElementById('fb-group-link');
+            if (ok && link) link.href = url;
+            // بدون رابط حقيقي نُخفي كل ما يدعو للانضمام للمجموعة
+            if (!ok) document.querySelectorAll('[data-fb]').forEach(el => el.classList.add('hidden'));
+        }
+
+        const STORE_KEY = 'masarak_manual_v1';
+        let scrapedJobs = [];
+        let store = { jobs: [], hiddenJobs: [], modules: null };
+        let editingJobId = null;
+        let editingModuleId = null;
+
+        function isReal(u) {
+            const t = String(u || '');
+            return /^https?:\/\//i.test(t) && !/^https?:\/\/(www\.)?(mediafire\.com|mega\.nz)\/?$/i.test(t);
+        }
+
+        function safeUrl(u) {
+            return /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#';
+        }
+
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        async function loadManualStore() {
+            try {
+                const draft = localStorage.getItem(STORE_KEY);
+                if (draft) { store = Object.assign(store, JSON.parse(draft)); return; }
+            } catch (e) { /* التخزين المحلي غير متاح */ }
+            try {
+                const r = await fetch('./manual.json?t=' + Date.now());
+                if (r.ok) store = Object.assign(store, await r.json());
+            } catch (e) { /* لا يوجد manual.json بعد */ }
+        }
+
+        function saveStore() {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+        }
+
+        function buildJobs() {
+            const hidden = new Set((store.hiddenJobs || []).map(String));
+            const manualIds = new Set((store.jobs || []).map(j => String(j.id)));
+            const scraped = scrapedJobs.filter(j => !manualIds.has(String(j.id)) && !hidden.has(String(j.id)));
+            jobsData = [...(store.jobs || []), ...scraped];
+        }
+
+        function applyStore() {
+            buildJobs();
+            if (Array.isArray(store.modules)) modulesData = store.modules;
+        }
+
+        function adminJobBtns(id) {
+            if (!isAdminAuthenticated) return '';
+            return `<button onclick="openEditJob('${id}')" class="bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white font-bold text-xs px-3 py-2 rounded-xl transition"><i class="fa-solid fa-pen ml-1"></i>تعديل</button>
+                    <button onclick="deleteJob('${id}')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs px-3 py-2 rounded-xl transition"><i class="fa-solid fa-trash ml-1"></i>حذف</button>`;
+        }
+
+        function adminModBtns(id) {
+            if (!isAdminAuthenticated) return '';
+            return `<div class="mt-3 flex gap-2">
+                        <button onclick="openEditModule('${id}')" class="flex-1 bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white font-bold text-xs py-1.5 rounded-xl transition"><i class="fa-solid fa-pen ml-1"></i>تعديل</button>
+                        <button onclick="deleteModule('${id}')" class="flex-1 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs py-1.5 rounded-xl transition"><i class="fa-solid fa-trash ml-1"></i>حذف</button>
+                    </div>`;
+        }
+
+        function openModuleLink(e, id, kind) {
+            const m = modulesData.find(x => String(x.id) === String(id));
+            const url = m && m[kind];
+            const placeholder = !url || /^https?:\/\/(www\.)?(mediafire\.com|mega\.nz)\/?$/.test(url);
+            if (placeholder) {
+                e.preventDefault();
+                showToast('لم يُضف رابط هذا المجلد بعد.');
+                return false;
+            }
+            return true; // يفتح الرابط في تبويب جديد
+        }
+
+        const JOB_CAT_LABELS = { public: "الوظيفة العمومية", private: "القطاع الخاص", internship: "عروض التدريب" };
+
+        function resetJobForm() {
+            editingJobId = null;
+            document.querySelector('#add-job-modal form').reset();
+            document.getElementById('job-form-title').textContent = 'نشر مباراة توظيف أو عرض عمل';
+            document.getElementById('job-form-submit').textContent = 'نشر الإعلان الآن';
+        }
+
+        function openEditJob(id) {
+            if (!isAdminAuthenticated) return;
+            const job = jobsData.find(j => String(j.id) === String(id));
+            if (!job) return;
+            resetJobForm();
+            editingJobId = String(job.id);
+            document.getElementById('new-job-title').value = job.title || '';
+            document.getElementById('new-job-org').value = job.org || '';
+            document.getElementById('new-job-cat').value = job.category || 'public';
+            document.getElementById('new-job-deadline').value = job.deadline || '';
+            document.getElementById('new-job-city').value = job.city || '';
+            document.getElementById('new-job-diploma').value = job.diploma || '';
+            document.getElementById('new-job-url').value = job.url || '';
+            document.getElementById('new-job-desc').value = job.desc || '';
+            document.getElementById('job-form-title').textContent = 'تعديل الإعلان';
+            document.getElementById('job-form-submit').textContent = 'حفظ التعديلات';
+            const modal = document.getElementById('add-job-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleAddJob(e) {
+            e.preventDefault();
+            if (!isAdminAuthenticated) return;
+
+            const category = document.getElementById('new-job-cat').value;
+            const job = {
+                id: editingJobId || ('m' + Date.now()),
+                title: document.getElementById('new-job-title').value.trim(),
+                org: document.getElementById('new-job-org').value.trim(),
+                category,
+                categoryLabel: JOB_CAT_LABELS[category],
+                deadline: document.getElementById('new-job-deadline').value.trim(),
+                diploma: document.getElementById('new-job-diploma').value.trim(),
+                city: document.getElementById('new-job-city').value.trim(),
+                url: document.getElementById('new-job-url').value.trim() || 'https://www.emploi-public.ma',
+                desc: document.getElementById('new-job-desc').value.trim()
+            };
+
+            const wasEditing = !!editingJobId;
+            const i = store.jobs.findIndex(j => String(j.id) === String(job.id));
+            if (i >= 0) store.jobs[i] = job; else store.jobs.unshift(job);
+
+            saveStore();
+            buildJobs();
+            closeAddJobModal();
+            switchTab('jobs');
+            renderJobs();
+            showToast(wasEditing ? 'تم حفظ التعديلات. صدّر manual.json لنشرها للجميع.' : 'تم نشر الإعلان. صدّر manual.json لنشره للجميع.');
+        }
+
+        function deleteJob(id) {
+            if (!isAdminAuthenticated) return;
+            if (!confirm('هل تريد حذف هذا الإعلان نهائياً؟')) return;
+            store.jobs = store.jobs.filter(j => String(j.id) !== String(id));
+            // إعلان جاء من jobs.json (جلب تلقائي): نخفيه حتى لا يعود في التحديث التالي
+            if (scrapedJobs.some(j => String(j.id) === String(id)) && !store.hiddenJobs.map(String).includes(String(id))) {
+                store.hiddenJobs.push(String(id));
+            }
+            saveStore();
+            buildJobs();
+            renderJobs();
+            showToast('تم حذف الإعلان. صدّر manual.json لتطبيق الحذف للجميع.');
+        }
+
+        function resetModuleForm() {
+            editingModuleId = null;
+            document.querySelector('#add-modal form').reset();
+            document.getElementById('mod-form-title').textContent = 'إضافة رابط وحدة دراسية جديدة';
+            document.getElementById('mod-form-submit').textContent = 'إضافة للقائمة فوراً';
+        }
+
+        function openEditModule(id) {
+            if (!isAdminAuthenticated) return;
+            const mod = modulesData.find(m => String(m.id) === String(id));
+            if (!mod) return;
+            resetModuleForm();
+            editingModuleId = String(mod.id);
+            document.getElementById('new-mod-name').value = mod.name || '';
+            document.getElementById('new-mod-cat').value = mod.cat || 'compta';
+            document.getElementById('new-mod-desc').value = mod.desc || '';
+            document.getElementById('new-mod-mf').value = mod.mf || '';
+            document.getElementById('new-mod-mega').value = mod.mega || '';
+            document.getElementById('new-mod-yt').value = (typeof mod.yt === 'string') ? mod.yt : '';
+            document.getElementById('mod-form-title').textContent = 'تعديل الوحدة الدراسية';
+            document.getElementById('mod-form-submit').textContent = 'حفظ التعديلات';
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleAddModule(e) {
+            e.preventDefault();
+            if (!isAdminAuthenticated) return;
+
+            const catNames = { compta: 'محاسبة ومالية', eco: 'اقتصاد', mgmt: 'تدبير وتسويق', quant: 'إحصاء وقانون' };
+            const cat = document.getElementById('new-mod-cat').value;
+            const mod = {
+                id: editingModuleId || ('m' + Date.now()),
+                name: document.getElementById('new-mod-name').value.trim(),
+                cat,
+                catLabel: catNames[cat],
+                desc: document.getElementById('new-mod-desc').value.trim(),
+                mf: document.getElementById('new-mod-mf').value.trim() || 'https://mediafire.com',
+                mega: document.getElementById('new-mod-mega').value.trim() || 'https://mega.nz',
+                yt: document.getElementById('new-mod-yt').value.trim() || false
+            };
+
+            const wasEditing = !!editingModuleId;
+            const i = modulesData.findIndex(m => String(m.id) === String(mod.id));
+            if (i >= 0) modulesData[i] = mod; else modulesData.unshift(mod);
+
+            store.modules = modulesData;
+            saveStore();
+            closeAddModal();
+            switchTab('modules');
+            renderModules();
+            showToast(wasEditing ? `تم تعديل "${mod.name}". صدّر manual.json للنشر.` : `تمت إضافة "${mod.name}". صدّر manual.json للنشر.`);
+        }
+
+        function deleteModule(id) {
+            if (!isAdminAuthenticated) return;
+            if (!confirm('هل تريد حذف هذه الوحدة نهائياً؟')) return;
+            modulesData = modulesData.filter(m => String(m.id) !== String(id));
+            store.modules = modulesData;
+            saveStore();
+            renderModules();
+            showToast('تم حذف الوحدة. صدّر manual.json لتطبيق الحذف للجميع.');
+        }
+
+        function exportManual() {
+            if (!isAdminAuthenticated) return;
+            const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'manual.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('تم تنزيل manual.json. ضعه بجانب index.html وارفعه إلى GitHub.');
+        }
+
+        function resetDraft() {
+            if (!isAdminAuthenticated) return;
+            if (!confirm('سيتم تجاهل تعديلاتك المحلية غير المنشورة والرجوع للنسخة المنشورة. متابعة؟')) return;
+            try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+            location.reload();
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        window.onload = async function() {
+            setupSiteConfig();
+            await loadManualStore();
+            applyStore();
+            renderModules();
+            loadJobsAutomatically();
+        };
+    </script>
+</body>
+</html>
