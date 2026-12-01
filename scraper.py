@@ -130,7 +130,7 @@ def scrape_emploi_public():
     jobs, seen = [], set()
     for url in SOURCES:
         try:
-            r = requests.get(url, headers=HEADERS, timeout=30)
+            r = requests.get(url, headers=HEADERS, timeout=15)
             r.encoding = "utf-8"
             print(f"[{r.status_code}] {url} | حجم الصفحة: {len(r.text)} حرف")
             r.raise_for_status()
@@ -150,6 +150,9 @@ def scrape_emploi_public():
                     seen.add(job["url"])
                     jobs.append(job)
             print(f"{url} -> {len(jobs)} مباراة حتى الآن")
+        except (requests.exceptions.ConnectTimeout, requests.exceptions.ConnectionError) as e:
+            print(f"تعذر الاتصال بـ emploi-public.ma (غالباً يحجب خوادم GitHub): {type(e).__name__}")
+            break   # لا فائدة من تجربة بقية الروابط
         except Exception as e:
             print(f"تعذر جلب {url}: {e}")
     return jobs[:60]
@@ -272,7 +275,9 @@ def main():
 
     # إن فشل مصدر ما، نُبقي إعلاناته القديمة بدل أن تختفي
     if not public:
-        public = [j for j in old if j.get("category") == "public" and "play.google" not in j.get("url", "")]
+        public = [j for j in old if j.get("category") == "public"
+                  and "play.google" not in j.get("url", "")
+                  and not is_expired(j.get("deadline", ""))]
         print(f"لا مباريات جديدة، الإبقاء على {len(public)} قديمة")
     if not private:
         private = [j for j in old if j.get("category") == "private" and not j.get("id", "").startswith("manual")]
